@@ -1,0 +1,151 @@
+"use client";
+  import { useState } from "react";
+export default function Home() {
+   const presentations = [
+    {
+      title: "Strategy Presentation",
+      desc: "A complete business growth strategy covering market expansion, competitor analysis, and revenue optimization techniques.",
+      tags: ["Strategy", "Marketing"],
+      color: "from-blue-500 to-purple-500",
+       image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71",
+    },
+    {
+      title: "Finance Case Study",
+      desc: "Financial analysis including investment decisions, risk evaluation, and forecasting models.",
+      tags: ["Finance", "Investment"],
+      color: "from-green-500 to-teal-500",
+       image: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c",
+    },
+    {
+      title: "Product Design Deck",
+      desc: "UI/UX breakdown with wireframing, prototyping, and user research insights.",
+      tags: ["Design", "UX"],
+      color: "from-pink-500 to-red-500",
+       image: "https://images.unsplash.com/photo-1559028012-481c04fa702d",
+    },
+    {
+      title: "Startup Pitch",
+      desc: "Investor pitch covering problem, solution, business model, and funding strategy.",
+      tags: ["Startup", "Pitch"],
+      color: "from-yellow-500 to-orange-500",
+       image: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d",
+  },
+  ];
+  const [search, setSearch] = useState("");
+  const [selectedTag, setSelectedTag] = useState("All");
+
+
+const filteredPresentations = presentations.filter((item) => {
+  const query = search.toLowerCase();
+
+  return (
+    item.title.toLowerCase().includes(query) ||
+    item.desc.toLowerCase().includes(query) ||
+    item.tags.some((tag) => tag.toLowerCase().includes(query))
+  );
+});
+
+ 
+  return (
+    <main className="min-h-screen bg-slate-100">
+      <nav className="flex items-center justify-between bg-blue-600 px-8 py-4 text-white">
+        <h1 className="text-2xl font-bold
+        ">Slideshowcase</h1>
+
+        <div className="flex gap-4">
+          <button className="rounded-lg bg-white px-4 py-2 font-semibold text-blue-600">
+            Login
+          </button>
+
+          <button className="rounded-lg bg-green-500 px-4 py-2 font-semibold">
+            Upload
+          </button>
+        </div>
+      </nav>
+
+      <section className="px-8 py-10 text-center">
+        <h2 className="text-7xl font-bold text-slate-800">
+          Discover Amazing case Presentations
+        </h2>
+
+        <p className="mt-4 text-slate-600">
+          Browse, upload, and share presentations from talented mind across the globe!
+        </p>
+      </section>
+      <section className="px-8 py-4 flex flex-wrap gap-4 items-center justify-center text-black">
+  
+  {/* Sort */}
+  <select className="rounded-lg border px-3 py-2 text-black">
+    <option>Sort: Default</option>
+    <option>Sort:Newest</option>
+    <option>Sort:Most Viewed</option>
+    <option>Sort:Most Downloaded</option>
+  </select>
+
+  {/* Slide Count */}
+  <select className="rounded-lg border px-3 py-2">
+    <option>Slide Count: Any</option>
+    <option>Slide Count:1-10</option>
+    <option>Slide Count:10-20</option>
+    <option> Slide Count:20+</option>
+  </select>
+
+  {/* Tags */}
+  <select className="rounded-lg border px-3 py-2">
+    <option>Tag: All</option>
+    <option>Tag:Strategy</option>
+    <option>Tag:Marketing</option>
+    <option>Tag:Finance</option>
+  </select>
+  <input
+  type="text"
+  placeholder="Search presentations..."
+  value={search}
+  onChange={(e) => setSearch(e.target.value)}
+  className="rounded-lg border px-4 py-2 w-72 focus:outline-none focus:ring-2 focus:ring-blue-400"
+/>
+         {/* Reset Button */}
+  <button className="rounded-lg bg-red-500 px-4 py-2 text-white">
+    Reset
+  </button>
+
+</section>
+<section className="grid gap-6 px-8 pb-10 md:grid-cols-2 lg:grid-cols-4">
+ {filteredPresentations.map((item, index) => (
+    <div key={index} className="rounded-2xl bg-white p-4 shadow-md">
+
+      {/* IMAGE */}
+      <img
+        src={item.image}
+        alt={item.title}
+        className="h-40 w-full object-cover rounded-xl"
+      />
+
+      <h3 className="mt-4 text-2xl font-semibold text-black">
+        {item.title}
+      </h3>
+
+      <p className="mt-2 text-sm text-slate-600">
+        {item.desc}
+      </p>
+
+      <div className="mt-3 flex gap-2 flex-wrap">
+        {item.tags.map((tag, i) => (
+          <span
+            key={i}
+            className="rounded-full bg-blue-100 px-3 py-1 text-sm text-blue-700"
+          >
+            {tag}
+          </span>
+        ))}
+      </div>
+
+    </div>
+  ))}
+</section>
+
+
+      
+    </main>
+  );
+}
